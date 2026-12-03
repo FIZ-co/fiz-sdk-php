@@ -368,6 +368,19 @@ final class ClientTest extends TestCase
         self::assertLessThanOrEqual(30_000, $mock->sleeps[0]);
     }
 
+    public function testThrowsA429ThatCarriesAnApiErrorCodeInsteadOfRepeatingIt(): void
+    {
+        $mock = new MockFiz([
+            ['status' => 429, 'body' => ['statusCode' => 429, 'message' => 'sent moments ago', 'code' => 'EMAIL_RATE_LIMITED']],
+            ['status' => 409, 'body' => ['statusCode' => 409, 'message' => 'outcome unknown']],
+        ]);
+        $error = self::thrown(fn () => $mock->fiz->invoices->sendEmail('inv1'));
+        self::assertInstanceOf(FizRateLimitException::class, $error);
+        self::assertSame('EMAIL_RATE_LIMITED', $error->errorCode);
+        self::assertCount(1, $mock->requests);
+        self::assertSame([], $mock->sleeps);
+    }
+
     public function testDoesNotWaitOutARetryAfterLongerThanAMinute(): void
     {
         $mock = new MockFiz([

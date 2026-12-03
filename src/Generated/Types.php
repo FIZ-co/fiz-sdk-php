@@ -367,6 +367,41 @@ namespace Fiz\Generated;
  *     syncWithAt: SyncWithAtDto|null,
  * }
  *
+ * @phpstan-type SendInvoiceEmailDto array{
+ *     customerEmail?: string,
+ *     additionalEmails?: list<string>,
+ *     sendToCustomer?: bool,
+ *     sendToIssuer?: bool,
+ *     templateId?: string,
+ * }
+ *
+ * @phpstan-type EmailRecipientType 'CUSTOMER'|'ISSUER'
+ *
+ * @phpstan-type EmailDeliveryStatus 'PENDING'|'SENT'|'DELIVERED'|'BOUNCED'|'FAILED'
+ *
+ * @phpstan-type EmailFailureCategory 'GENERIC'|'SPAM_REPORTED'
+ *
+ * @phpstan-type ClientPaymentReminderKind 'FIRST'|'REPEAT'
+ *
+ * @phpstan-type InvoiceEmailDeliveryDto array{
+ *     id: string,
+ *     recipientEmail: string,
+ *     recipientType: EmailRecipientType,
+ *     status: EmailDeliveryStatus,
+ *     sentAt: string,
+ *     deliveredAt: string|null,
+ *     bouncedAt: string|null,
+ *     failedAt: string|null,
+ *     failureCategory: EmailFailureCategory|null,
+ *     paymentReminder: ClientPaymentReminderKind|null,
+ * }
+ *
+ * @phpstan-type SendInvoiceEmailResponseDto array{
+ *     id: string,
+ *     number: string|null,
+ *     deliveries: list<InvoiceEmailDeliveryDto>|null,
+ * }
+ *
  * @phpstan-type DownloadInvoicePdfResponseDto array{
  *     id: string,
  *     name: string|null,
@@ -970,6 +1005,16 @@ namespace Fiz\Generated;
  *             email: string|null,
  *         }|null,
  *     }|null,
+ *     onlinePayment: array{
+ *         paymentUrl: string|null,
+ *         methods: list<'MB'|'MBWAY'|'PAYSHOP'>,
+ *         multibanco: array{
+ *             entity: string,
+ *             reference: string,
+ *             amount: float|int,
+ *             expiryDate: string|null,
+ *         }|null,
+ *     }|null,
  * }
  *
  * @phpstan-type InvoiceResponseDto array{
@@ -1086,6 +1131,16 @@ namespace Fiz\Generated;
  *     payment: array{
  *         method: string|null,
  *         date: string|null,
+ *     }|null,
+ *     onlinePayment: array{
+ *         paymentUrl: string|null,
+ *         methods: list<'MB'|'MBWAY'|'PAYSHOP'>,
+ *         multibanco: array{
+ *             entity: string,
+ *             reference: string,
+ *             amount: float|int,
+ *             expiryDate: string|null,
+ *         }|null,
  *     }|null,
  *     qrCode: array{
  *         url: string|null,
@@ -1433,6 +1488,8 @@ namespace Fiz\Generated;
  *
  * @phpstan-type InvoicesController_findOneResponse InvoiceResponseDto
  *
+ * @phpstan-type InvoicesController_getEmailsResponse list<InvoiceEmailDeliveryDto>
+ *
  * @phpstan-type InvoicesController_getPdfQuery array{
  *     isDuplicate?: bool,
  *     format?: 'A4'|'RECEIPT'|'RECEIPT_58',
@@ -1448,6 +1505,10 @@ namespace Fiz\Generated;
  * @phpstan-type InvoicesController_payBody PayInvoiceDto
  *
  * @phpstan-type InvoicesController_payResponse PayInvoiceResponseDto
+ *
+ * @phpstan-type InvoicesController_sendEmailBody SendInvoiceEmailDto
+ *
+ * @phpstan-type InvoicesController_sendEmailResponse SendInvoiceEmailResponseDto
  *
  * @phpstan-type InvoicesController_updateBody UpdateInvoiceDto
  *
@@ -1678,9 +1739,11 @@ namespace Fiz\Generated;
  *     InvoicesController_delete: InvoicesController_deleteResponse,
  *     InvoicesController_findAll: InvoicesController_findAllResponse,
  *     InvoicesController_findOne: InvoicesController_findOneResponse,
+ *     InvoicesController_getEmails: InvoicesController_getEmailsResponse,
  *     InvoicesController_getPdf: InvoicesController_getPdfResponse,
  *     InvoicesController_issue: InvoicesController_issueResponse,
  *     InvoicesController_pay: InvoicesController_payResponse,
+ *     InvoicesController_sendEmail: InvoicesController_sendEmailResponse,
  *     InvoicesController_update: InvoicesController_updateResponse,
  *     ItemsController_create: ItemsController_createResponse,
  *     ItemsController_delete: ItemsController_deleteResponse,

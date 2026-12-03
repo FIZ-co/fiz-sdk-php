@@ -281,7 +281,7 @@ final class FizClient
                 !$canRetry
                 // Waiting less than the server asked would only earn another refusal.
                 || ($retryAfter !== null && $retryAfter > self::MAX_RETRY_AFTER_MS)
-                || !self::shouldRetry($status, $method, $idempotencyKey, $retryAfter)
+                || !self::shouldRetry($status, $method, $idempotencyKey, $retryAfter, $error->errorCode)
             ) {
                 throw $error;
             }
@@ -405,17 +405,26 @@ final class FizClient
 
     /**
      * Which failed responses are retried, following the API's idempotency rules:
-     *  - 429: refused before the request ran.
+     *  - 429: refused before the request ran (a rate limit in front of the API).
+     *    A 429 that carries a `code` is the API's own answer to this request
+     *    (EMAIL_RATE_LIMITED: the document went to that address moments ago), so
+     *    it is thrown: on a keyed write the key is already spent, and a repeat
+     *    would only turn it into a 409.
      *  - 409 with Retry-After on a keyed write: the first attempt is still
      *    running; the same key returns its result once done. A 409 without
      *    Retry-After means the outcome is unknown and must not be retried blindly.
      *  - 502/503/504 on a read. On a write, a 5xx may already have taken effect
      *    and the key is spent; retrying would only answer 409.
      */
-    private static function shouldRetry(int $status, string $method, ?string $idempotencyKey, ?float $retryAfter): bool
-    {
+    private static function shouldRetry(
+        int $status,
+        string $method,
+        ?string $idempotencyKey,
+        ?float $retryAfter,
+        ?string $errorCode,
+    ): bool {
         return match (true) {
-            $status === 429 => true,
+            $status === 429 => $errorCode === null,
             $status === 409 => $idempotencyKey !== null && $retryAfter !== null,
             in_array($status, [502, 503, 504], true) => $method === 'GET',
             default => false,

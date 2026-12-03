@@ -24,12 +24,15 @@ use Fiz\Pagination;
  * @phpstan-import-type InvoicesController_findAllQuery from Types
  * @phpstan-import-type InvoicesController_findAllResponse from Types
  * @phpstan-import-type InvoicesController_findOneResponse from Types
+ * @phpstan-import-type InvoicesController_getEmailsResponse from Types
  * @phpstan-import-type InvoicesController_getPdfQuery from Types
  * @phpstan-import-type InvoicesController_getPdfResponse from Types
  * @phpstan-import-type InvoicesController_issueBody from Types
  * @phpstan-import-type InvoicesController_issueResponse from Types
  * @phpstan-import-type InvoicesController_payBody from Types
  * @phpstan-import-type InvoicesController_payResponse from Types
+ * @phpstan-import-type InvoicesController_sendEmailBody from Types
+ * @phpstan-import-type InvoicesController_sendEmailResponse from Types
  * @phpstan-import-type InvoicesController_updateBody from Types
  * @phpstan-import-type InvoicesController_updateResponse from Types
  */
@@ -146,6 +149,37 @@ final class Invoices extends Resource
     public function cancel(string $id, array $body, array $options = []): array
     {
         return $this->client->call('InvoicesController_cancel', ['path' => ['id' => $id], 'body' => $body], $options);
+    }
+
+    /**
+     * Emails an issued or paid document to its customer, as the app's Send
+     * button does, with a copy to the company. Without `customerEmail` it goes
+     * to the address on the document or, failing that, on the customer record.
+     * **An email cannot be recalled**: confirm the recipients first. The same
+     * document cannot go to the same address again within 60 seconds
+     * (`FizRateLimitException`, `errorCode` `EMAIL_RATE_LIMITED`). Not available
+     * with a sandbox key. `deliveries` lists what was recorded for this send;
+     * an address missing from it is not proof the email did not go out, so
+     * check `listEmails` before sending again.
+     *
+     * @param InvoicesController_sendEmailBody $body
+     * @param RequestOptions $options
+     * @return InvoicesController_sendEmailResponse
+     */
+    public function sendEmail(string $id, array $body = [], array $options = []): array
+    {
+        return $this->client->call('InvoicesController_sendEmail', ['path' => ['id' => $id], 'body' => $body], $options);
+    }
+
+    /**
+     * Every email sent with the document, newest first, with its delivery status.
+     *
+     * @param RequestOptions $options
+     * @return InvoicesController_getEmailsResponse
+     */
+    public function listEmails(string $id, array $options = []): array
+    {
+        return $this->client->call('InvoicesController_getEmails', ['path' => ['id' => $id]], $options);
     }
 
     /**
