@@ -15010,6 +15010,75 @@
               "ref",
               "data"
             ]
+          },
+          "onlinePayment": {
+            "type": "object",
+            "description": "How the client can pay the invoice online now (ifthenpay), to put into your own messages. Set on an issued euro invoice or debit note that still owes something, when the company has ifthenpay set up and the client has not said they already paid; null when nothing can be offered. Each part can be null on its own: a company may have only the Multibanco key or only the gateway key. The reference and the link are created right after issuing and may take a few seconds to appear.",
+            "properties": {
+              "paymentUrl": {
+                "type": "string",
+                "description": "The ifthenpay payment link (MB WAY, Multibanco…), the same one as the PDF’s QR code. Null when there is no valid link: expired, asking for more than is owed, or no gateway key.",
+                "example": "https://gateway.ifthenpay.com/?token=…",
+                "nullable": true
+              },
+              "methods": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "MB",
+                    "MBWAY",
+                    "PAYSHOP"
+                  ]
+                },
+                "description": "Methods the payment page offers (MB = Multibanco). Empty when unknown or without a link.",
+                "example": [
+                  "MB",
+                  "MBWAY"
+                ]
+              },
+              "multibanco": {
+                "type": "object",
+                "description": "The Multibanco reference, the same one printed on the PDF. Null when there is none, it expired, or it no longer matches what is owed (for example after a partial payment).",
+                "properties": {
+                  "entity": {
+                    "type": "string",
+                    "description": "Entity",
+                    "example": "12345"
+                  },
+                  "reference": {
+                    "type": "string",
+                    "description": "Reference",
+                    "example": "123456789"
+                  },
+                  "amount": {
+                    "type": "number",
+                    "description": "Amount to pay, in euros",
+                    "example": 45.5
+                  },
+                  "expiryDate": {
+                    "type": "string",
+                    "format": "date-time",
+                    "description": "The reference’s expiry; null when it has none.",
+                    "example": "2025-11-30T00:00:00.000Z",
+                    "nullable": true
+                  }
+                },
+                "nullable": true,
+                "required": [
+                  "entity",
+                  "reference",
+                  "amount",
+                  "expiryDate"
+                ]
+              }
+            },
+            "nullable": true,
+            "required": [
+              "paymentUrl",
+              "methods",
+              "multibanco"
+            ]
           }
         },
         "required": [
@@ -15027,7 +15096,8 @@
           "parentInvoiceType",
           "scheduleTemplateId",
           "summary",
-          "customer"
+          "customer",
+          "onlinePayment"
         ]
       },
       "InvoiceResponseDto": {
@@ -15616,6 +15686,75 @@
               "date"
             ]
           },
+          "onlinePayment": {
+            "type": "object",
+            "description": "How the client can pay the invoice online now (ifthenpay), to put into your own messages. Set on an issued euro invoice or debit note that still owes something, when the company has ifthenpay set up and the client has not said they already paid; null when nothing can be offered. Each part can be null on its own: a company may have only the Multibanco key or only the gateway key. The reference and the link are created right after issuing and may take a few seconds to appear.",
+            "properties": {
+              "paymentUrl": {
+                "type": "string",
+                "description": "The ifthenpay payment link (MB WAY, Multibanco…), the same one as the PDF’s QR code. Null when there is no valid link: expired, asking for more than is owed, or no gateway key.",
+                "example": "https://gateway.ifthenpay.com/?token=…",
+                "nullable": true
+              },
+              "methods": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "MB",
+                    "MBWAY",
+                    "PAYSHOP"
+                  ]
+                },
+                "description": "Methods the payment page offers (MB = Multibanco). Empty when unknown or without a link.",
+                "example": [
+                  "MB",
+                  "MBWAY"
+                ]
+              },
+              "multibanco": {
+                "type": "object",
+                "description": "The Multibanco reference, the same one printed on the PDF. Null when there is none, it expired, or it no longer matches what is owed (for example after a partial payment).",
+                "properties": {
+                  "entity": {
+                    "type": "string",
+                    "description": "Entity",
+                    "example": "12345"
+                  },
+                  "reference": {
+                    "type": "string",
+                    "description": "Reference",
+                    "example": "123456789"
+                  },
+                  "amount": {
+                    "type": "number",
+                    "description": "Amount to pay, in euros",
+                    "example": 45.5
+                  },
+                  "expiryDate": {
+                    "type": "string",
+                    "format": "date-time",
+                    "description": "The reference’s expiry; null when it has none.",
+                    "example": "2025-11-30T00:00:00.000Z",
+                    "nullable": true
+                  }
+                },
+                "nullable": true,
+                "required": [
+                  "entity",
+                  "reference",
+                  "amount",
+                  "expiryDate"
+                ]
+              }
+            },
+            "nullable": true,
+            "required": [
+              "paymentUrl",
+              "methods",
+              "multibanco"
+            ]
+          },
           "qrCode": {
             "type": "object",
             "properties": {
@@ -15719,6 +15858,7 @@
           "summary",
           "items",
           "payment",
+          "onlinePayment",
           "qrCode",
           "issuer"
         ]

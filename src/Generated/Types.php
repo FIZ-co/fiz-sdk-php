@@ -970,6 +970,16 @@ namespace Fiz\Generated;
  *             email: string|null,
  *         }|null,
  *     }|null,
+ *     onlinePayment: array{
+ *         paymentUrl: string|null,
+ *         methods: list<'MB'|'MBWAY'|'PAYSHOP'>,
+ *         multibanco: array{
+ *             entity: string,
+ *             reference: string,
+ *             amount: float|int,
+ *             expiryDate: string|null,
+ *         }|null,
+ *     }|null,
  * }
  *
  * @phpstan-type InvoiceResponseDto array{
@@ -1086,6 +1096,16 @@ namespace Fiz\Generated;
  *     payment: array{
  *         method: string|null,
  *         date: string|null,
+ *     }|null,
+ *     onlinePayment: array{
+ *         paymentUrl: string|null,
+ *         methods: list<'MB'|'MBWAY'|'PAYSHOP'>,
+ *         multibanco: array{
+ *             entity: string,
+ *             reference: string,
+ *             amount: float|int,
+ *             expiryDate: string|null,
+ *         }|null,
  *     }|null,
  *     qrCode: array{
  *         url: string|null,
