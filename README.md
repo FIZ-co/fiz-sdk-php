@@ -107,7 +107,7 @@ the draft and saves its PDF, and a second run with `--issue` issues that draft.
 
 | | |
 |---|---|
-| `$fiz->invoices` | invoices, simplified invoices, invoice-receipts: `create`, `list`, `listAll`, `retrieve`, `update`, `delete`, `issue`, `pay`, `cancel`, `pdf`, `downloadPdf` |
+| `$fiz->invoices` | invoices, simplified invoices, invoice-receipts: `create`, `list`, `listAll`, `retrieve`, `update`, `delete`, `issue`, `pay`, `cancel`, `pdf`, `downloadPdf`, `sendEmail`, `listEmails` |
 | `$fiz->creditNotes` | full or per-line credit notes (issued at once unless `'issue' => false`) |
 | `$fiz->recurringInvoices` | invoices FIZ issues on a schedule |
 | `$fiz->proposals` | pro formas (no fiscal effect) |
