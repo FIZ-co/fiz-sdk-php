@@ -683,6 +683,75 @@
                     "required": true
                 }
             ]
+        },
+        "WorkingDocumentsController_cancel": {
+            "method": "workingDocuments->cancel",
+            "params": [
+                {
+                    "name": "id",
+                    "in": "path",
+                    "required": true,
+                    "param": "id"
+                }
+            ]
+        },
+        "WorkingDocumentsController_create": {
+            "method": "workingDocuments->create",
+            "params": [
+                {
+                    "name": "body",
+                    "in": "body",
+                    "required": true
+                }
+            ]
+        },
+        "WorkingDocumentsController_findAll": {
+            "method": "workingDocuments->list",
+            "params": [
+                {
+                    "name": "query",
+                    "in": "query",
+                    "required": false
+                }
+            ]
+        },
+        "WorkingDocumentsController_findOne": {
+            "method": "workingDocuments->retrieve",
+            "params": [
+                {
+                    "name": "id",
+                    "in": "path",
+                    "required": true,
+                    "param": "id"
+                }
+            ]
+        },
+        "WorkingDocumentsController_getPdf": {
+            "method": "workingDocuments->pdf",
+            "params": [
+                {
+                    "name": "id",
+                    "in": "path",
+                    "required": true,
+                    "param": "id"
+                },
+                {
+                    "name": "query",
+                    "in": "query",
+                    "required": false
+                }
+            ]
+        },
+        "WorkingDocumentsController_issue": {
+            "method": "workingDocuments->issue",
+            "params": [
+                {
+                    "name": "id",
+                    "in": "path",
+                    "required": true,
+                    "param": "id"
+                }
+            ]
         }
     }
 }

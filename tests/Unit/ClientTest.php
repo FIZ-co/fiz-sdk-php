@@ -333,6 +333,40 @@ final class ClientTest extends TestCase
         self::assertMatchesRegularExpression(self::UUID, (string) $error->idempotencyKey);
     }
 
+    public function testCarriesTheAtOutcomeOfAFailedIssueAndDoesNotRepeatIt(): void
+    {
+        $mock = new MockFiz([[
+            'status' => 502,
+            'body' => [
+                'statusCode' => 502,
+                'message' => 'The AT refused the document',
+                'code' => 'AT_WORKING_DOCUMENT_SYNC_FAILED',
+                'atOutcome' => 'REFUSED',
+                'atCode' => '-3',
+                'atMessage' => 'Documento inválido',
+            ],
+        ]]);
+        $error = self::thrown(fn () => $mock->fiz->workingDocuments->issue('wd1'));
+        self::assertInstanceOf(FizServerException::class, $error);
+        self::assertSame('AT_WORKING_DOCUMENT_SYNC_FAILED', $error->errorCode);
+        self::assertSame('REFUSED', $error->atOutcome);
+        self::assertSame('-3', $error->atCode);
+        self::assertSame('Documento inválido', $error->atMessage);
+        self::assertCount(1, $mock->requests);
+    }
+
+    public function testLeavesTheAtFieldsEmptyWhenTheBodyHasNoneOrAnOutcomeItDoesNotKnow(): void
+    {
+        $mock = new MockFiz([[
+            'status' => 502,
+            'body' => ['statusCode' => 502, 'message' => 'x', 'atOutcome' => 'MAYBE'],
+        ]]);
+        $error = self::thrown(fn () => $mock->fiz->workingDocuments->issue('wd1'));
+        self::assertNull($error->atOutcome);
+        self::assertNull($error->atCode);
+        self::assertNull($error->atMessage);
+    }
+
     public function testMaps401And5xx(): void
     {
         $mock = new MockFiz([

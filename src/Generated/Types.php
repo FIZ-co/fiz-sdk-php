@@ -25,6 +25,9 @@ namespace Fiz\Generated;
  *     discountAmount?: float|int,
  *     withholdingTaxEnabled?: bool,
  *     withholdingTaxPercent?: float|int,
+ *     vatRate?: 'EXEMPT'|'INTERMEDIATE'|'NORMAL'|'REDUCED',
+ *     vatExemptionReason?: string,
+ *     vatTerritory?: 'CONTINENTAL'|'MADEIRA'|'AZORES',
  * }
  *
  * @phpstan-type InvoiceSummaryInputDto array{
@@ -126,6 +129,7 @@ namespace Fiz\Generated;
  *     noteChangeKind?: 'QUANTITY'|'PRICE'|null,
  *     noteChangeFrom?: float|int|null,
  *     noteChangeTo?: float|int|null,
+ *     noteParentItemId?: string|null,
  * }
  *
  * @phpstan-type InvoiceScheduleAutoSendEmailsResponseDto array{
@@ -229,7 +233,8 @@ namespace Fiz\Generated;
  * }
  *
  * @phpstan-type CreditNoteItemDto array{
- *     itemId: string,
+ *     itemId?: string,
+ *     lineId?: string,
  *     taxRate?: float|int,
  *     quantity?: float|int,
  *     unitPrice?: float|int,
@@ -517,6 +522,22 @@ namespace Fiz\Generated;
  * }
  *
  * @phpstan-type DownloadProposalPdfResponseDto array{
+ *     id: string,
+ *     name: string|null,
+ *     url: string|null,
+ * }
+ *
+ * @phpstan-type CreateWorkingDocumentDto array{
+ *     documentType: 'CM',
+ *     customerId?: string,
+ *     seriesId?: string,
+ *     cae?: string,
+ *     notes?: string,
+ *     items: list<InvoiceItemDto>,
+ *     summary?: InvoiceSummaryInputDto,
+ * }
+ *
+ * @phpstan-type DownloadWorkingDocumentPdfResponseDto array{
  *     id: string,
  *     name: string|null,
  *     url: string|null,
@@ -974,6 +995,9 @@ namespace Fiz\Generated;
  *     message: string|list<string>,
  *     code?: string,
  *     error?: string,
+ *     atCode?: string,
+ *     atMessage?: string,
+ *     atOutcome?: 'REFUSED'|'UNKNOWN',
  *     timestamp?: string,
  * }
  *
@@ -1094,6 +1118,7 @@ namespace Fiz\Generated;
  *         noteChangeKind: 'QUANTITY'|'PRICE'|null,
  *         noteChangeFrom: float|int|null,
  *         noteChangeTo: float|int|null,
+ *         noteParentItemId: string|null,
  *         meta: array{
  *             quantity: float|int|null,
  *             amountWithoutTax: float|int|null,
@@ -1243,6 +1268,82 @@ namespace Fiz\Generated;
  *             vatExemptionReason: string|null,
  *         }|null,
  *     }>|null,
+ * }
+ *
+ * @phpstan-type WorkingDocumentResponseDto array{
+ *     id: string,
+ *     documentType: 'CM',
+ *     number: string|null,
+ *     status: 'CANCELED'|'DRAFT'|'ISSUED'|null,
+ *     atcud: string|null,
+ *     shortHash: string|null,
+ *     date: string|null,
+ *     currency: string|null,
+ *     notes: string|null,
+ *     cae: string|null,
+ *     createdAt: string|null,
+ *     issuedAt: string|null,
+ *     canceledAt: string|null,
+ *     series: array{
+ *         ref: string|null,
+ *         name: string|null,
+ *         validationCode: string|null,
+ *     }|null,
+ *     customer: array{
+ *         ref: string|null,
+ *         data: array{
+ *             taxpayerNumber: string|null,
+ *             name: string|null,
+ *             email: string|null,
+ *             address: string|null,
+ *             postalCode: string|null,
+ *             country: string|null,
+ *             city: string|null,
+ *         }|null,
+ *     }|null,
+ *     summary: array{
+ *         amountWithoutTax: float|int|null,
+ *         amountWithTax: float|int|null,
+ *         amountWithoutTaxWithoutDiscount: float|int|null,
+ *         taxAmount: float|int|null,
+ *         globalDiscountType: string|null,
+ *         globalDiscountPercent: float|int|null,
+ *         globalDiscountAmount: float|int|null,
+ *         total: float|int|null,
+ *     }|null,
+ *     items: list<array{
+ *         ref: string|null,
+ *         meta: array{
+ *             quantity: float|int|null,
+ *             amountWithoutTax: float|int|null,
+ *             amountWithTax: float|int|null,
+ *             taxAmount: float|int|null,
+ *             discountAmount: float|int|null,
+ *             unitAmountWithoutTax: float|int|null,
+ *             unitAmountWithTax: float|int|null,
+ *         }|null,
+ *         data: array{
+ *             name: string|null,
+ *             description: string|null,
+ *             unitPrice: float|int|null,
+ *             unitType: string|null,
+ *             taxRate: float|int|null,
+ *             vatRate: string|null,
+ *             vatExemptionReason: string|null,
+ *             unitDiscountType: string|null,
+ *             unitDiscountPercent: float|int|null,
+ *             unitDiscountAmount: float|int|null,
+ *         }|null,
+ *     }>|null,
+ *     qrCode: array{
+ *         data: string,
+ *         imageData: string,
+ *     }|null,
+ *     syncWithAt: array{
+ *         status: 'FAILED'|'PROCESSING'|'SYNCED'|null,
+ *         atCode: string|null,
+ *         atMessage: string|null,
+ *     }|null,
  * }
  *
  * @phpstan-type BankConnectionResponseDto array{
@@ -1720,6 +1821,45 @@ namespace Fiz\Generated;
  *
  * @phpstan-type VatController_validateClientResponse ValidateClientVatResponseDto
  *
+ * @phpstan-type WorkingDocumentsController_cancelResponse WorkingDocumentResponseDto
+ *
+ * @phpstan-type WorkingDocumentsController_createBody CreateWorkingDocumentDto
+ *
+ * @phpstan-type WorkingDocumentsController_createResponse WorkingDocumentResponseDto
+ *
+ * @phpstan-type WorkingDocumentsController_findAllQuery array{
+ *     offset?: float|int,
+ *     limit?: float|int,
+ *     sort?: string,
+ *     search?: string,
+ *     documentType?: 'CM',
+ *     status?: 'CANCELED'|'DRAFT'|'ISSUED',
+ *     fromDate?: string,
+ *     toDate?: string,
+ * }
+ *
+ * @phpstan-type WorkingDocumentsController_findAllListAllQuery array{
+ *     sort?: string,
+ *     search?: string,
+ *     documentType?: 'CM',
+ *     status?: 'CANCELED'|'DRAFT'|'ISSUED',
+ *     fromDate?: string,
+ *     toDate?: string,
+ *     pageSize?: int,
+ * }
+ *
+ * @phpstan-type WorkingDocumentsController_findAllResponse list<WorkingDocumentResponseDto>
+ *
+ * @phpstan-type WorkingDocumentsController_findOneResponse WorkingDocumentResponseDto
+ *
+ * @phpstan-type WorkingDocumentsController_getPdfQuery array{
+ *     isDuplicate?: bool,
+ * }
+ *
+ * @phpstan-type WorkingDocumentsController_getPdfResponse DownloadWorkingDocumentPdfResponseDto
+ *
+ * @phpstan-type WorkingDocumentsController_issueResponse WorkingDocumentResponseDto
+ *
  * @phpstan-type ResponseMap array{
  *     BankController_getConnections: BankController_getConnectionsResponse,
  *     BankController_getTransactions: BankController_getTransactionsResponse,
@@ -1782,6 +1922,12 @@ namespace Fiz\Generated;
  *     TransportDocumentsController_update: TransportDocumentsController_updateResponse,
  *     VatController_calculate: VatController_calculateResponse,
  *     VatController_validateClient: VatController_validateClientResponse,
+ *     WorkingDocumentsController_cancel: WorkingDocumentsController_cancelResponse,
+ *     WorkingDocumentsController_create: WorkingDocumentsController_createResponse,
+ *     WorkingDocumentsController_findAll: WorkingDocumentsController_findAllResponse,
+ *     WorkingDocumentsController_findOne: WorkingDocumentsController_findOneResponse,
+ *     WorkingDocumentsController_getPdf: WorkingDocumentsController_getPdfResponse,
+ *     WorkingDocumentsController_issue: WorkingDocumentsController_issueResponse,
  * }
  */
 final class Types

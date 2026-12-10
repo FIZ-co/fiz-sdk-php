@@ -77,5 +77,11 @@ final class Operations
         'TransportDocumentsController_update' => ['method' => 'PATCH', 'path' => '/transport-documents/{id}', 'idempotent' => true],
         'VatController_calculate' => ['method' => 'POST', 'path' => '/vat/calculate', 'idempotent' => false],
         'VatController_validateClient' => ['method' => 'POST', 'path' => '/vat/validate-client', 'idempotent' => false],
+        'WorkingDocumentsController_cancel' => ['method' => 'POST', 'path' => '/working-documents/{id}/cancel', 'idempotent' => true],
+        'WorkingDocumentsController_create' => ['method' => 'POST', 'path' => '/working-documents', 'idempotent' => true],
+        'WorkingDocumentsController_findAll' => ['method' => 'GET', 'path' => '/working-documents', 'idempotent' => false],
+        'WorkingDocumentsController_findOne' => ['method' => 'GET', 'path' => '/working-documents/{id}', 'idempotent' => false],
+        'WorkingDocumentsController_getPdf' => ['method' => 'GET', 'path' => '/working-documents/{id}/pdf', 'idempotent' => false],
+        'WorkingDocumentsController_issue' => ['method' => 'POST', 'path' => '/working-documents/{id}/issue', 'idempotent' => true],
     ];
 }

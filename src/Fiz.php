@@ -19,6 +19,7 @@ use Fiz\Resources\Series;
 use Fiz\Resources\Templates;
 use Fiz\Resources\TransportDocuments;
 use Fiz\Resources\Vat;
+use Fiz\Resources\WorkingDocuments;
 
 /**
  * Client for the FIZ API: certified invoicing in Portugal.
@@ -36,13 +37,14 @@ use Fiz\Resources\Vat;
 final class Fiz
 {
     /** The SDK's version, sent in the User-Agent (kept equal to CHANGELOG.md). */
-    public const VERSION = '0.2.0';
+    public const VERSION = '0.3.0';
 
     public readonly Invoices $invoices;
     public readonly CreditNotes $creditNotes;
     public readonly RecurringInvoices $recurringInvoices;
     public readonly Proposals $proposals;
     public readonly TransportDocuments $transportDocuments;
+    public readonly WorkingDocuments $workingDocuments;
     public readonly Customers $customers;
     public readonly Items $items;
     public readonly Series $series;
@@ -68,6 +70,7 @@ final class Fiz
         $this->recurringInvoices = new RecurringInvoices($this->client);
         $this->proposals = new Proposals($this->client);
         $this->transportDocuments = new TransportDocuments($this->client);
+        $this->workingDocuments = new WorkingDocuments($this->client);
         $this->customers = new Customers($this->client);
         $this->items = new Items($this->client);
         $this->series = new Series($this->client);
