@@ -25,6 +25,9 @@ namespace Fiz\Generated;
  *     discountAmount?: float|int,
  *     withholdingTaxEnabled?: bool,
  *     withholdingTaxPercent?: float|int,
+ *     vatRate?: 'EXEMPT'|'INTERMEDIATE'|'NORMAL'|'REDUCED',
+ *     vatExemptionReason?: string,
+ *     vatTerritory?: 'CONTINENTAL'|'MADEIRA'|'AZORES',
  * }
  *
  * @phpstan-type InvoiceSummaryInputDto array{
