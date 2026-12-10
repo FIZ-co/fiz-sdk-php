@@ -37,6 +37,20 @@ class FizApiException extends FizException
     public readonly ?string $errorCode;
     /** `X-Request-Id` of the response. Quote it when contacting FIZ support. */
     public readonly ?string $requestId;
+    /**
+     * When a request to the AT failed (issuing or cancelling a document that is
+     * reported to it): `REFUSED` if the AT answered with a refusal, so nothing
+     * was registered and the request may be repeated once the cause is fixed;
+     * `UNKNOWN` if the AT's answer is not known, so the document may have been
+     * registered and must not be sent again blindly.
+     *
+     * @var 'REFUSED'|'UNKNOWN'|null
+     */
+    public readonly ?string $atOutcome;
+    /** Code of the AT request that failed: the AT's own, or a communication code. */
+    public readonly ?string $atCode;
+    /** The AT's message, as the AT sent it, when it refused the request. */
+    public readonly ?string $atMessage;
 
     /**
      * @param int $status HTTP status of the response.
@@ -55,7 +69,11 @@ class FizApiException extends FizException
         public readonly ?string $idempotencyKey,
     ) {
         $this->messages = self::messagesOf($body);
-        $this->errorCode = self::codeOf($body);
+        $this->errorCode = self::stringField($body, 'code');
+        $outcome = self::stringField($body, 'atOutcome');
+        $this->atOutcome = $outcome === 'REFUSED' || $outcome === 'UNKNOWN' ? $outcome : null;
+        $this->atCode = self::stringField($body, 'atCode');
+        $this->atMessage = self::stringField($body, 'atMessage');
         $this->requestId = isset($headers['x-request-id'][0]) ? $headers['x-request-id'][0] : null;
         parent::__construct(
             "$method $path failed with $status: " . ($this->messages === [] ? 'no message' : implode('; ', $this->messages)),
@@ -96,9 +114,9 @@ class FizApiException extends FizException
         return [];
     }
 
-    private static function codeOf(mixed $body): ?string
+    private static function stringField(mixed $body, string $name): ?string
     {
-        $code = is_array($body) ? ($body['code'] ?? null) : null;
-        return is_string($code) && $code !== '' ? $code : null;
+        $value = is_array($body) ? ($body[$name] ?? null) : null;
+        return is_string($value) && $value !== '' ? $value : null;
     }
 }

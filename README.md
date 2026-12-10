@@ -112,6 +112,7 @@ the draft and saves its PDF, and a second run with `--issue` issues that draft.
 | `$fiz->recurringInvoices` | invoices FIZ issues on a schedule |
 | `$fiz->proposals` | pro formas (no fiscal effect) |
 | `$fiz->transportDocuments` | guias de transporte (GR, GT, GA, GC, GD) |
+| `$fiz->workingDocuments` | table checks (CM, consulta de mesa), reported to the AT on issue |
 | `$fiz->customers`, `$fiz->items` | customers and the item catalogue |
 | `$fiz->series`, `$fiz->templates` | invoice series, PDF templates |
 | `$fiz->company`, `$fiz->vat` | the company and issuance readiness, VAT rules |
