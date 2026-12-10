@@ -37,7 +37,7 @@ use Fiz\Resources\WorkingDocuments;
 final class Fiz
 {
     /** The SDK's version, sent in the User-Agent (kept equal to CHANGELOG.md). */
-    public const VERSION = '0.2.0';
+    public const VERSION = '0.3.0';
 
     public readonly Invoices $invoices;
     public readonly CreditNotes $creditNotes;
