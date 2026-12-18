@@ -15,6 +15,12 @@ namespace Fiz\Generated;
  * `<operationId>Response` (the success body; `mixed` where the API document
  * does not describe it).
  *
+ * @phpstan-type InvoiceSummaryInputDto array{
+ *     globalDiscountType?: 'AMOUNT'|'PERCENT',
+ *     globalDiscountPercent?: float|int,
+ *     globalDiscountAmount?: float|int,
+ * }
+ *
  * @phpstan-type InvoiceItemDto array{
  *     id: string,
  *     quantity: float|int,
@@ -28,12 +34,6 @@ namespace Fiz\Generated;
  *     vatRate?: 'EXEMPT'|'INTERMEDIATE'|'NORMAL'|'REDUCED',
  *     vatExemptionReason?: string,
  *     vatTerritory?: 'CONTINENTAL'|'MADEIRA'|'AZORES',
- * }
- *
- * @phpstan-type InvoiceSummaryInputDto array{
- *     globalDiscountType?: 'AMOUNT'|'PERCENT',
- *     globalDiscountPercent?: float|int,
- *     globalDiscountAmount?: float|int,
  * }
  *
  * @phpstan-type InvoiceScheduleAutoSendEmailsDto array{
@@ -60,8 +60,8 @@ namespace Fiz\Generated;
  *     customerId: string,
  *     seriesId?: string,
  *     notes?: string,
- *     items: list<InvoiceItemDto>,
  *     summary?: InvoiceSummaryInputDto,
+ *     items: list<InvoiceItemDto>,
  *     schedule: InvoiceScheduleInputDto,
  * }
  *
@@ -121,6 +121,13 @@ namespace Fiz\Generated;
  *     isAutoVATEnabled: bool|null,
  * }
  *
+ * @phpstan-type InvoiceAdvanceRefDto array{
+ *     invoiceId: string,
+ *     number: string,
+ *     date: string,
+ *     paymentDate: string|null,
+ * }
+ *
  * @phpstan-type InvoiceItemResponseDto array{
  *     id: string,
  *     ref: string|null,
@@ -130,6 +137,9 @@ namespace Fiz\Generated;
  *     noteChangeFrom?: float|int|null,
  *     noteChangeTo?: float|int|null,
  *     noteParentItemId?: string|null,
+ *     kind?: 'ADVANCE_DEDUCTION'|null,
+ *     parentItemId?: string|null,
+ *     advanceRef?: InvoiceAdvanceRefDto|null,
  * }
  *
  * @phpstan-type InvoiceScheduleAutoSendEmailsResponseDto array{
@@ -190,6 +200,26 @@ namespace Fiz\Generated;
  *     createdAt: string|null,
  * }
  *
+ * @phpstan-type InvoiceLineDto array{
+ *     id?: string,
+ *     quantity?: float|int,
+ *     unitPrice?: float|int,
+ *     unitPriceWithVat?: float|int,
+ *     discountType?: 'AMOUNT'|'PERCENT',
+ *     discountPercent?: float|int,
+ *     discountAmount?: float|int,
+ *     withholdingTaxEnabled?: bool,
+ *     withholdingTaxPercent?: float|int,
+ *     vatRate?: 'EXEMPT'|'INTERMEDIATE'|'NORMAL'|'REDUCED',
+ *     vatExemptionReason?: string,
+ *     vatTerritory?: 'CONTINENTAL'|'MADEIRA'|'AZORES',
+ *     lineId?: string,
+ *     kind?: 'ADVANCE_DEDUCTION',
+ *     advanceInvoiceId?: string,
+ *     parentLineId?: string,
+ *     amount?: float|int,
+ * }
+ *
  * @phpstan-type InvoicePaymentInputDto array{
  *     method: 'cash'|'card'|'bankTransfer'|'mbWay'|'multibanco'|'spin'|'other',
  *     date: string,
@@ -204,7 +234,8 @@ namespace Fiz\Generated;
  *     customerId: string,
  *     seriesId?: string,
  *     notes?: string,
- *     items: list<InvoiceItemDto>,
+ *     items: list<InvoiceLineDto>,
+ *     isAdvance?: bool,
  *     summary?: InvoiceSummaryInputDto,
  *     payment?: InvoicePaymentInputDto,
  * }
@@ -229,6 +260,7 @@ namespace Fiz\Generated;
  *     dueDate: string|null,
  *     date: string|null,
  *     taxPointDate: string|null,
+ *     isAdvance: bool|null,
  *     items: list<InvoiceItemResponseDto>|null,
  * }
  *
@@ -270,7 +302,8 @@ namespace Fiz\Generated;
  *     customerId?: string,
  *     seriesId?: string,
  *     notes?: string,
- *     items?: list<InvoiceItemDto>,
+ *     items?: list<InvoiceLineDto>,
+ *     isAdvance?: bool,
  *     summary?: InvoiceSummaryInputDto,
  *     taxPointDate?: string|null,
  *     payment?: InvoicePaymentInputDto,
@@ -581,6 +614,31 @@ namespace Fiz\Generated;
  *     mobile: string|null,
  *     city: string|null,
  *     isArchived: bool|null,
+ * }
+ *
+ * @phpstan-type AdvanceRateBalanceDto array{
+ *     vatRate: 'EXEMPT'|'INTERMEDIATE'|'NORMAL'|'REDUCED'|null,
+ *     taxRate: float|int,
+ *     exemptionCode: string|null,
+ *     base: float|int,
+ *     remaining: float|int,
+ * }
+ *
+ * @phpstan-type CustomerAdvanceDto array{
+ *     id: string,
+ *     number: string|null,
+ *     date: string|null,
+ *     documentType: string|null,
+ *     isAdvance: bool,
+ *     paymentDate: string|null,
+ *     total: float|int,
+ *     remaining: float|int,
+ *     byRate: list<AdvanceRateBalanceDto>,
+ * }
+ *
+ * @phpstan-type CustomerAdvancesPageDto array{
+ *     items: list<CustomerAdvanceDto>,
+ *     nextOffset: float|int|null,
  * }
  *
  * @phpstan-type UpdateCustomerDto array{
@@ -1015,6 +1073,7 @@ namespace Fiz\Generated;
  *     parentInvoiceDate: string|null,
  *     parentInvoiceType: string|null,
  *     scheduleTemplateId: string|null,
+ *     isAdvance: bool|null,
  *     summary: array{
  *         amountWithoutTax: float|int|null,
  *         amountWithTax: float|int|null,
@@ -1426,6 +1485,19 @@ namespace Fiz\Generated;
  * @phpstan-type CustomersController_createResponse CreateCustomerResponseDto
  *
  * @phpstan-type CustomersController_deleteResponse CreateCustomerResponseDto
+ *
+ * @phpstan-type CustomersController_findAdvancesQuery array{
+ *     offset?: float|int,
+ *     limit?: float|int,
+ *     includeAll?: bool,
+ * }
+ *
+ * @phpstan-type CustomersController_findAdvancesListAllQuery array{
+ *     includeAll?: bool,
+ *     pageSize?: int,
+ * }
+ *
+ * @phpstan-type CustomersController_findAdvancesResponse CustomerAdvancesPageDto
  *
  * @phpstan-type CustomersController_findAllQuery array{
  *     offset?: float|int,
@@ -1866,6 +1938,7 @@ namespace Fiz\Generated;
  *     CompanyController_getCompany: CompanyController_getCompanyResponse,
  *     CustomersController_create: CustomersController_createResponse,
  *     CustomersController_delete: CustomersController_deleteResponse,
+ *     CustomersController_findAdvances: CustomersController_findAdvancesResponse,
  *     CustomersController_findAll: CustomersController_findAllResponse,
  *     CustomersController_findOne: CustomersController_findOneResponse,
  *     CustomersController_restore: CustomersController_restoreResponse,
