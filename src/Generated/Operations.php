@@ -21,6 +21,7 @@ final class Operations
         'CompanyController_getCompany' => ['method' => 'GET', 'path' => '/company', 'idempotent' => false],
         'CustomersController_create' => ['method' => 'POST', 'path' => '/customers', 'idempotent' => true],
         'CustomersController_delete' => ['method' => 'DELETE', 'path' => '/customers/{id}', 'idempotent' => true],
+        'CustomersController_findAdvances' => ['method' => 'GET', 'path' => '/customers/{id}/advances', 'idempotent' => false],
         'CustomersController_findAll' => ['method' => 'GET', 'path' => '/customers', 'idempotent' => false],
         'CustomersController_findOne' => ['method' => 'GET', 'path' => '/customers/{id}', 'idempotent' => false],
         'CustomersController_restore' => ['method' => 'POST', 'path' => '/customers/{id}/restore', 'idempotent' => true],
