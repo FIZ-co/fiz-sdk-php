@@ -647,7 +647,6 @@ namespace Fiz\Generated;
  *     lastName?: string,
  *     email?: string,
  *     taxpayerNumber?: string,
- *     country?: string,
  *     phone?: string,
  *     mobile?: string,
  *     fax?: string,
@@ -659,6 +658,7 @@ namespace Fiz\Generated;
  *     companyPosition?: string,
  *     description?: string,
  *     photo?: string,
+ *     country?: string,
  * }
  *
  * @phpstan-type CreateItemDto array{
