@@ -179,6 +179,11 @@ namespace Fiz\Generated;
  *     schedule: InvoiceScheduleResponseDto|null,
  *     createdAt: string|null,
  *     updatedAt: string|null,
+ *     documentCurrency?: array{
+ *         currency: string,
+ *         total: float|int|null,
+ *         exchangeRate: float|int|null,
+ *     },
  * }
  *
  * @phpstan-type UpdateScheduledInvoiceDto array{
@@ -293,6 +298,11 @@ namespace Fiz\Generated;
  *     customer: CustomerDto|null,
  *     items: list<InvoiceItemResponseDto>|null,
  *     summary: InvoiceSummaryDto|null,
+ *     documentCurrency?: array{
+ *         currency: string,
+ *         total: float|int|null,
+ *         exchangeRate: float|int|null,
+ *     },
  * }
  *
  * @phpstan-type UpdateInvoiceDto array{
@@ -609,6 +619,7 @@ namespace Fiz\Generated;
  *     address: string|null,
  *     postalCode: string|null,
  *     country: string|null,
+ *     currency: string|null,
  *     phone: string|null,
  *     fax: string|null,
  *     mobile: string|null,
@@ -692,6 +703,9 @@ namespace Fiz\Generated;
  *     termsOfPayment: string|null,
  *     unitPrice: float|int|null,
  *     unitPriceWithVat: float|int|null,
+ *     currency: string|null,
+ *     currencyUnitPrice: float|int|null,
+ *     unitPriceRateDate: string|null,
  *     unitType: 'BOX'|'CUBIC_METER'|'DAY'|'HOUR'|'KILOGRAM'|'LITER'|'METER'|'MONTH'|'NA'|'PACKAGE'|'SQUARE_METER'|'UNIT'|'WEEK'|null,
  *     unitDiscountType: 'AMOUNT'|'PERCENT'|null,
  *     unitDiscountPercent: float|int|null,
@@ -1098,6 +1112,11 @@ namespace Fiz\Generated;
  *             expiryDate: string|null,
  *         }|null,
  *     }|null,
+ *     documentCurrency?: array{
+ *         currency: string,
+ *         total: float|int|null,
+ *         exchangeRate: float|int|null,
+ *     },
  * }
  *
  * @phpstan-type InvoiceResponseDto array{
@@ -1242,6 +1261,11 @@ namespace Fiz\Generated;
  *             country: string|null,
  *         }|null,
  *     }|null,
+ *     documentCurrency?: array{
+ *         currency: string,
+ *         total: float|int|null,
+ *         exchangeRate: float|int|null,
+ *     },
  * }
  *
  * @phpstan-type TransportDocumentResponseDto array{
